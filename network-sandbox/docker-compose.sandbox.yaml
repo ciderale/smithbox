@@ -31,6 +31,7 @@ services:
         MITMPROXY_VERSION: 12.3.1
     networks: [int]
     volumes:
+      - mitmproxy-config:/.mitmproxy
       - proxy-ca:/proxy-ca:rw
     environment:
       RULE_FILES: "/mitm.rules.py"
@@ -71,6 +72,7 @@ services:
       proxy:
         condition: service_healthy
 volumes:
+  mitmproxy-config:
   proxy-ca:
 
 networks:
